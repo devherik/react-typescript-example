@@ -10,18 +10,13 @@ import style from "./style.module.css";
 import type { LoginCredentials } from "../../schemas/schemas";
 import { LoginCredentialsSchema } from "../../schemas/schemas";
 
-import msLogo from "../../assets/icons/microsoft.png";
-
 import { useAuthStore } from "../../stores/useAuthStore";
 
 import Loader from "../../components/loader/Loader";
-import { useMicrosoftLogin } from "../../hooks/useMicrosoftLogin";
 
 export default function LoginPage() {
   const { login, isAuthenticated, showToast } = useAuthStore();
   const isHydrated = useAuthStore((state) => state.isHydrated);
-
-  const { handleMicrosoftLogin, isMsLoading } = useMicrosoftLogin();
 
   const [validating, setValidating] = useState(false);
   const [credentials, setCredentials] = useState<LoginCredentials>({
@@ -61,22 +56,6 @@ export default function LoginPage() {
       showToast("Tivemos um problema inesperado.", "error");
       setValidating(false);
     }
-  };
-
-  const handleMicrosoftLoginClick = async () => {
-    await handleMicrosoftLogin()
-      .then(() => {
-        showToast(`Login com Microsoft realizado com sucesso!`, "success");
-      })
-      .catch((error) => {
-        showToast(
-          error instanceof Error
-            ? error.message
-            : "Erro ao fazer login com Microsoft.",
-          "error",
-        );
-        console.error("Error during Microsoft login:", error);
-      });
   };
 
   if (!isHydrated) {
@@ -124,15 +103,6 @@ export default function LoginPage() {
             />
             <button type="submit" className={style.btn} disabled={validating}>
               Entrar
-            </button>
-            <button
-              type="button"
-              className={style.btn}
-              onClick={handleMicrosoftLoginClick}
-              disabled={isMsLoading}
-            >
-              <img src={msLogo} alt="Microsoft Logo" className={style.msLogo} />
-              Entrar com Microsoft
             </button>
             <span className={style.support}>
               Em caso de dúvidas, contate o suporte.

@@ -16,15 +16,6 @@ export const ColaboradorSchema = z.object({
   profile_picture_url: z.string().optional(),
 });
 
-export const MSAuthResponseSchema = z.object({
-  oid: z.string(),
-  email: z.email(),
-  name: z.string(),
-  roles: z.array(z.string()),
-  is_new_user: z.boolean(),
-  user: ColaboradorSchema,
-});
-
 export const LoginCredentialsSchema = z.object({
   username: z.string().min(1, "Usuário obrigatório"),
   password: z.string().min(1, "Senha obrigatória"),
@@ -38,6 +29,5 @@ export const ResponseSchema = z.object({
 });
 
 export type Colaborador = z.infer<typeof ColaboradorSchema>;
-export type MSAuthResponse = z.infer<typeof MSAuthResponseSchema>;
 export type LoginCredentials = z.infer<typeof LoginCredentialsSchema>;
 export type Response = z.infer<typeof ResponseSchema>;

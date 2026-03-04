@@ -105,18 +105,6 @@ interface AuthState {
    */
   login: (credentials: LoginCredentials) => Promise<void>;
 
-  /**
-   * Authenticates the user using a Microsoft token.
-   *
-   * @param msToken - The Microsoft authentication token
-   * @returns Promise<void>
-   *
-   * PROCESS:
-   * 1. Calls AuthServer.validateMsToken to validate the token.
-   * 2. On success, sets the user data and isAuthenticated to true.
-   * 3. On failure, sets an error message and ensures isAuthenticated is false.
-   */
-  loginWithMicrosoft: (msToken: string) => Promise<void>;
 
   /**
    * Logs the user out and clears all authentication state.
@@ -207,25 +195,6 @@ export const useAuthStore = create<AuthState>()(
           set({
             ...initialState, // Reset state on failure
             error: error instanceof Error ? error.message : "Login failed",
-          });
-          throw error;
-        }
-      },
-
-      loginWithMicrosoft: async (msToken) => {
-        set({ isLoading: true, error: null });
-        try {
-          const response = await AuthServer.validateMsToken(msToken);
-          set({
-            colaborador: response.user,
-            isAuthenticated: true,
-            isLoading: false,
-          });
-        } catch (error) {
-          set({
-            ...initialState, // Reset state on failure
-            error:
-              error instanceof Error ? error.message : "Microsoft login failed",
           });
           throw error;
         }
