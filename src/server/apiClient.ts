@@ -32,7 +32,7 @@ declare module "axios" {
 
 // Configuration constants
 const API_CONFIG = {
-  baseURL: "/api",
+  baseURL: "/api/v1",
   timeout: 10000, // 10 seconds timeout
   retries: 3,
 } as const;

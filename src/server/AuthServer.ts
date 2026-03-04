@@ -29,10 +29,9 @@ class AuthServer {
       formData.append("grant_type", "password");
 
       const response = await apiClient.post(
-        "/o/token",
+        "/login",
         formData,
         {
-          baseURL: "",
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
             Accept: "application/json",
@@ -50,34 +49,9 @@ class AuthServer {
     }
   }
 
-  public async loginWithMicrosoft(accessToken: string): Promise<void> {
-    try {
-      const response = await apiClient.post(
-        "/o/microsoft/login",
-        { access_token: accessToken },
-        {
-          baseURL: "",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-        },
-      );
-
-      if (response.status !== 200) {
-        throw new Error("Failed to authenticate with Microsoft");
-      }
-    } catch (error) {
-      const apiError = error as ApiError;
-      console.error("Error logging in with Microsoft:", apiError);
-      throw apiError;
-    }
-  }
-
   public async fetchUser(): Promise<Colaborador> {
     try {
-      const response = await apiClient.get<Colaborador>(`/o/me`, {
-        baseURL: "", // Use empty baseURL to ensure it goes to the proxy
+      const response = await apiClient.get<Colaborador>(`/me`, {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -94,8 +68,7 @@ class AuthServer {
   public async logout(): Promise<void> {
     try {
       // Call logout endpoint to invalidate session/cookie on the server
-      await apiClient.post("/o/logout", null, {
-        baseURL: "",
+      await apiClient.post("/logout", null, {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
