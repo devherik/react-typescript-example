@@ -7,8 +7,8 @@ import SlideInEffect from "../../animations/slide-in/SlideInEffect";
 
 import style from "./style.module.css";
 
-import type { LoginCredentials } from "../../schemas/schemas";
-import { LoginCredentialsSchema } from "../../schemas/schemas";
+import type { LoginCredentials } from "../../schemas/userSchemas";
+import { LoginCredentialsSchema } from "../../schemas/userSchemas";
 
 import { useAuthStore } from "../../stores/useAuthStore";
 

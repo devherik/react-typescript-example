@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 
 import AuthServer from "../server/AuthServer";
 
-import type { Colaborador, LoginCredentials } from "../schemas/schemas";
+import type { Colaborador, LoginCredentials } from "../schemas/userSchemas";
 
 /**
  * =============================================================================

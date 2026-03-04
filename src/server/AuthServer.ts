@@ -1,6 +1,7 @@
 import apiClient, { type ApiError } from "./apiClient";
 
-import type { Colaborador } from "../schemas/schemas";
+import type { User } from "../schemas/userSchemas";
+import type { LoginCredentials, Token } from "../schemas/authSchemas";
 
 class AuthServer {
   static instance: AuthServer;
@@ -15,20 +16,18 @@ class AuthServer {
   }
 
   public async login({
-    username,
-    password,
+    credentials: { email, password },
   }: {
-    username: string;
-    password: string;
-  }): Promise<void> {
+    credentials: LoginCredentials;
+  }): Promise<Token> {
     try {
       // Prepare form data for OAuth2 password grant
       const formData = new URLSearchParams();
-      formData.append("username", username);
+      formData.append("username", email);
       formData.append("password", password);
       formData.append("grant_type", "password");
 
-      const response = await apiClient.post(
+      const response = await apiClient.post<Token>(
         "/login",
         formData,
         {
@@ -42,6 +41,7 @@ class AuthServer {
       if (response.status !== 200) {
         throw new Error("Failed to authenticate");
       }
+      return response.data;
     } catch (error) {
       const apiError = error as ApiError;
       console.error("Error logging in:", apiError);
@@ -49,9 +49,37 @@ class AuthServer {
     }
   }
 
-  public async fetchUser(): Promise<Colaborador> {
+  public async refreshToken(refreshToken: string): Promise<Token> {
     try {
-      const response = await apiClient.get<Colaborador>(`/me`, {
+      const formData = new URLSearchParams();
+      formData.append("refresh_token", refreshToken);
+      formData.append("grant_type", "refresh_token");
+
+      const response = await apiClient.post<Token>(
+        "/hydrate",
+        formData,
+        {
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json",
+          },
+        },
+      );
+
+      if (response.status !== 200) {
+        throw new Error("Failed to refresh token");
+      }
+      return response.data;
+    } catch (error) {
+      const apiError = error as ApiError;
+      console.error("Error refreshing token:", apiError);
+      throw apiError;
+    }
+  }
+
+  public async fetchUser(): Promise<User> {
+    try {
+      const response = await apiClient.get<User>(`/me`, {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
