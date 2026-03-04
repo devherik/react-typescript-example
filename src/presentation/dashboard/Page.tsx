@@ -10,7 +10,7 @@ import Loader from "../../components/loader/Loader";
 import UserButton from "../../components/user-btn/UserButton";
 
 export default function DashboardPage() {
-  const colaborador = useAuthStore((state) => state.colaborador);
+  const user = useAuthStore((state) => state.user);
   const isLoading = useAuthStore((state) => state.isLoading);
 
 
@@ -26,7 +26,7 @@ export default function DashboardPage() {
         <header className={style.header}>
           <div className={style.headerTop}>
             <img className={style.logo} src={logo} alt="Logo" />
-            <PageTitle title="" subtitle={`Olá, ${colaborador?.first_name}.`} />
+            <PageTitle title="" subtitle={`Olá, ${user?.name}.`} />
           </div>
           <UserButton />
         </header>

@@ -7,8 +7,8 @@ import SlideInEffect from "../../animations/slide-in/SlideInEffect";
 
 import style from "./style.module.css";
 
-import type { LoginCredentials } from "../../schemas/userSchemas";
-import { LoginCredentialsSchema } from "../../schemas/userSchemas";
+import type { LoginCredentials } from "../../schemas/authSchemas";
+import { LoginCredentialsSchema } from "../../schemas/authSchemas";
 
 import { useAuthStore } from "../../stores/useAuthStore";
 
@@ -20,7 +20,7 @@ export default function LoginPage() {
 
   const [validating, setValidating] = useState(false);
   const [credentials, setCredentials] = useState<LoginCredentials>({
-    username: "",
+    email: "",
     password: "",
   });
 
@@ -29,7 +29,7 @@ export default function LoginPage() {
     try {
       LoginCredentialsSchema.parse(credentials);
       await login({
-        username: credentials.username,
+        email: credentials.email,
         password: credentials.password,
       })
         .then(() => {
@@ -83,13 +83,13 @@ export default function LoginPage() {
           >
             <span className={style.subtitle}>Informe suas credenciais</span>
             <CredentialForm
-              id="username"
+              id="email"
               type="text"
-              label="Usuário"
-              value={credentials.username}
+              label="Email"
+              value={credentials.email}
               autoFocus
               onChange={(value) =>
-                setCredentials({ ...credentials, username: value })
+                setCredentials({ ...credentials, email: value })
               }
             />
             <CredentialForm

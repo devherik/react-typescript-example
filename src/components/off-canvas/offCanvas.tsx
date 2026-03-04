@@ -30,7 +30,7 @@ export default function OffCanvas({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const colaborador = useAuthStore((state) => state.colaborador);
+  const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
 
   const navigate = useNavigate();
@@ -101,17 +101,17 @@ export default function OffCanvas({
         <header className={styles.offCanvasHeader}>
           <div className={styles.offCanvasHeaderTop}>
             <span>
-              {colaborador?.first_name} {colaborador?.last_name}
+              {user?.name ? `Olá, ${user.name}` : "Olá, Usuário"}
             </span>
             <GhostButton label="Sair" onClick={handlelogout} />
           </div>
           <div className={styles.offCanvasHeaderBottom}>
             <TextInfo
-              label={colaborador ? `Id: ${colaborador.id}` : "Id: N/A"}
+              label={user ? `Id: ${user.id}` : "Id: N/A"}
             />
             <TextInfo
               label={
-                colaborador ? `E-mail: ${colaborador.email}` : "E-mail: N/A"
+                user ? `E-mail: ${user.email}` : "E-mail: N/A"
               }
             />
           </div>

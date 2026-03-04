@@ -3,7 +3,8 @@ import { persist } from "zustand/middleware";
 
 import AuthServer from "../server/AuthServer";
 
-import type { Colaborador, LoginCredentials } from "../schemas/userSchemas";
+import type { User } from "../schemas/userSchemas";
+import type { LoginCredentials } from "../schemas/authSchemas";
 
 /**
  * =============================================================================
@@ -57,7 +58,7 @@ interface AuthState {
   // =============================================================================
 
   /** The authenticated user's data. Null if not authenticated. */
-  colaborador: Colaborador | null;
+  user: User | null;
 
   /**
    * Current toast notification state
@@ -147,7 +148,7 @@ interface AuthState {
   hydrate: () => Promise<void>;
 
   /** Fetches the current authenticated user's data from the server. */
-  getCurrentUser: () => Promise<Colaborador | null>;
+  getCurrentUser: () => Promise<User | null>;
 
   /** Clears any existing authentication error message. */
   clearError: () => void;
@@ -158,9 +159,9 @@ interface AuthState {
 // =============================================================================
 
 const initialState = {
-  colaborador: null,
+  user: null,
   isAuthenticated: false,
-  isHydrated: false,
+  isHydrated: true, // Start as true to prevent redirects before hydration logic runs
   isLoading: false,
   error: null,
   toast: {
@@ -180,14 +181,14 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       ...initialState,
 
-      login: async (credentials) => {
+      login: async (credentials: LoginCredentials) => {
         set({ isLoading: true, error: null });
         try {
-          await AuthServer.login(credentials);
+          await AuthServer.login({ credentials });
           const user = await AuthServer.fetchUser();
 
           set({
-            colaborador: user,
+            user: user,
             isAuthenticated: true,
             isLoading: false,
           });
@@ -236,7 +237,7 @@ export const useAuthStore = create<AuthState>()(
           }
 
           set({
-            colaborador: user,
+            user: user,
             isAuthenticated: true,
             isHydrated: true,
             isLoading: false,
@@ -290,7 +291,7 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true, error: null });
         try {
           return await AuthServer.fetchUser().then((user) => {
-            set({ colaborador: user, isLoading: false, isHydrated: true });
+            set({ user: user, isLoading: false, isHydrated: true });
             return user;
           });
         } catch (error) {

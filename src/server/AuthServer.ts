@@ -16,26 +16,15 @@ class AuthServer {
   }
 
   public async login({
-    credentials: { email, password },
+    credentials: credentials,
   }: {
     credentials: LoginCredentials;
   }): Promise<Token> {
     try {
-      // Prepare form data for OAuth2 password grant
-      const formData = new URLSearchParams();
-      formData.append("username", email);
-      formData.append("password", password);
-      formData.append("grant_type", "password");
 
       const response = await apiClient.post<Token>(
         "/login",
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            Accept: "application/json",
-          },
-        },
+        credentials,
       );
 
       if (response.status !== 200) {
