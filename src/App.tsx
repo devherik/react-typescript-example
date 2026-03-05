@@ -10,6 +10,7 @@ import DashboardPage from "./presentation/dashboard/Page";
 import Loader from "./components/loader/Loader";
 
 import ProtectedRoute from "./components/protected-route/ProtectedRoute";
+import Toast from "./components/toast/Toast";
 
 function App() {
   useEffect(() => {
@@ -38,6 +39,7 @@ function App() {
           </Routes>
         </Suspense>
       </BrowserRouter>
+      <Toast />
     </div>
   );
 }
