@@ -7,9 +7,10 @@ import style from "./style.module.css";
 import logo from "../../assets/logos/logo.png";
 
 import SlideInEffect from "../../animations/slide-in/SlideInEffect";
+
 import PageTitle from "../../components/page-title/PageTitle";
-import UserButton from "../../components/user-btn/UserButton";
 import Loader from "../../components/loader/Loader";
+import UserPanel from "../../components/user-panel/UserPanel";
 
 export default function DashboardPage() {
   // Use a single shallow-compared selector to avoid two separate subscriptions
@@ -17,12 +18,13 @@ export default function DashboardPage() {
   const { user } = useAuthStore(
     useShallow((state) => ({ user: state.user })),
   );
-  const  isLoading  = useAuthStore((state) => state.isLoading );
+  const isLoading = useAuthStore((state) => state.isLoading);
 
   if (isLoading) {
     return (
       <Loader overlayOpacity={1} message="Carregando dashboard..." />
-    )};
+    )
+  };
 
   return (
     <div className={style.content}>
@@ -32,7 +34,7 @@ export default function DashboardPage() {
             <img className={style.logo} src={logo} alt="Logo" />
             <PageTitle title="" subtitle={`Olá, ${user?.name}.`} />
           </div>
-          <UserButton />
+          <UserPanel />
         </header>
         <main className={style.main}></main>
       </SlideInEffect>

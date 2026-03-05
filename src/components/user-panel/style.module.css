@@ -71,7 +71,8 @@
   padding: 1rem 1rem;
   overflow-y: auto;
   gap: 0.5rem;
-  height: calc(100% - 60px); /* Adjust based on header height */
+  height: calc(100% - 60px);
+  /* Adjust based on header height */
 }
 
 .offCanvasOverlay {
@@ -199,6 +200,7 @@
   from {
     transform: translateX(100%);
   }
+
   to {
     transform: translateX(0);
   }
@@ -208,7 +210,33 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(100%);
   }
+}
+
+.btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 0.5rem;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 8px 32px var(--green-color);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  scale: 1.05;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
