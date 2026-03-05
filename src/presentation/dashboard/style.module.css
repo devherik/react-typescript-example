@@ -1,6 +1,6 @@
 .content {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: justify-center;
   width: 100%;
   height: 100%;

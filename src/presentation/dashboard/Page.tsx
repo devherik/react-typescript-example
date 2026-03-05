@@ -10,7 +10,7 @@ import SlideInEffect from "../../animations/slide-in/SlideInEffect";
 
 import PageTitle from "../../components/page-title/PageTitle";
 import Loader from "../../components/loader/Loader";
-import UserPanel from "../../components/user-panel/UserPanel";
+import Navbar from "../../components/navbar/Navbar";
 
 export default function DashboardPage() {
   // Use a single shallow-compared selector to avoid two separate subscriptions
@@ -28,13 +28,13 @@ export default function DashboardPage() {
 
   return (
     <div className={style.content}>
+      <Navbar />
       <SlideInEffect duration={0.5}>
         <header className={style.header}>
           <div className={style.headerTop}>
             <img className={style.logo} src={logo} alt="Logo" />
             <PageTitle title="" subtitle={`Olá, ${user?.name}.`} />
           </div>
-          <UserPanel />
         </header>
         <main className={style.main}></main>
       </SlideInEffect>

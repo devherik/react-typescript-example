@@ -226,13 +226,11 @@
   justify-content: center;
   flex-direction: row;
   gap: 0.5rem;
-  transition: background-color 0.3s ease;
-  box-shadow: 0 8px 32px var(--green-color);
   transition: all 0.3s ease;
 }
 
 .btn:hover {
-  scale: 1.05;
+  scale: 1.01;
 }
 
 .icon {

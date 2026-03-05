@@ -7,7 +7,7 @@ import styles from "./style.module.css";
 
 import GhostButton from "../buttons/GhostButton";
 
-import userOn from "../../assets/icons/user-on.svg";
+import { User } from "iconsax-reactjs";
 
 const TextInfo = ({ label }: { label: string }) => (
   <span
@@ -26,7 +26,7 @@ const UserButton = ({ onClick }: { onClick: () => void }) => (
     onClick={onClick}
     className={styles.btn}
   >
-    <img className={styles.icon} src={userOn} alt="User On" />
+    <User size={24} color="var(--accent-color)" />
   </button>
 );
 
