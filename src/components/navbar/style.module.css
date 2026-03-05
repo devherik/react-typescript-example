@@ -9,7 +9,7 @@
     padding: 0.5rem 0;
     width: 5vw;
     height: 100%;
-    gap: 8px;
+    gap: 16px;
     overflow-y: auto;
     overflow-x: hidden;
     z-index: 1000;
@@ -46,7 +46,7 @@
     width: 100%;
     height: 100%;
     padding: 0.5rem;
-    gap: 8px;
+    gap: 16px;
     overflow-y: auto;
     overflow-x: hidden;
 }
@@ -57,9 +57,15 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    height: 100%;
+    height: auto;
     padding: 0.5rem;
-    gap: 8px;
+    gap: 16px;
     overflow-y: auto;
     overflow-x: hidden;
+}
+
+.divider {
+    width: 70%;
+    height: 1px;
+    background-color: var(--accent-color);
 }

@@ -1,23 +1,15 @@
-import { useShallow } from "zustand/react/shallow";
-
 import { useAuthStore } from "../../stores/useAuthStore";
 
 import style from "./style.module.css";
 
-import logo from "../../assets/logos/logo.png";
-
 import SlideInEffect from "../../animations/slide-in/SlideInEffect";
 
-import PageTitle from "../../components/page-title/PageTitle";
 import Loader from "../../components/loader/Loader";
 import Navbar from "../../components/navbar/Navbar";
 
 export default function DashboardPage() {
   // Use a single shallow-compared selector to avoid two separate subscriptions
   // that would each trigger independent re-renders on every store change.
-  const { user } = useAuthStore(
-    useShallow((state) => ({ user: state.user })),
-  );
   const isLoading = useAuthStore((state) => state.isLoading);
 
   if (isLoading) {
@@ -28,14 +20,9 @@ export default function DashboardPage() {
 
   return (
     <div className={style.content}>
-      <Navbar />
       <SlideInEffect duration={0.5}>
-        <header className={style.header}>
-          <div className={style.headerTop}>
-            <img className={style.logo} src={logo} alt="Logo" />
-            <PageTitle title="" subtitle={`Olá, ${user?.name}.`} />
-          </div>
-        </header>
+        <Navbar />
+        <header className={style.header}></header>
         <main className={style.main}></main>
       </SlideInEffect>
     </div>
