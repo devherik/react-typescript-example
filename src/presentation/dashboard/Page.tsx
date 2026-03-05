@@ -1,3 +1,5 @@
+import { useShallow } from "zustand/react/shallow";
+
 import { useAuthStore } from "../../stores/useAuthStore";
 
 import style from "./style.module.css";
@@ -6,19 +8,14 @@ import logo from "../../assets/logos/logo.png";
 
 import SlideInEffect from "../../animations/slide-in/SlideInEffect";
 import PageTitle from "../../components/page-title/PageTitle";
-import Loader from "../../components/loader/Loader";
 import UserButton from "../../components/user-btn/UserButton";
 
 export default function DashboardPage() {
-  const user = useAuthStore((state) => state.user);
-  const isLoading = useAuthStore((state) => state.isLoading);
-
-
-  if (isLoading) {
-    return (
-      <Loader message="Buscando seus dados..." />
-    );
-  }
+  // Use a single shallow-compared selector to avoid two separate subscriptions
+  // that would each trigger independent re-renders on every store change.
+  const { user } = useAuthStore(
+    useShallow((state) => ({ user: state.user })),
+  );
 
   return (
     <div className={style.content}>

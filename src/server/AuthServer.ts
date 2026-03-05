@@ -1,7 +1,7 @@
 import apiClient, { type ApiError } from "./apiClient";
 
 import type { User } from "../schemas/userSchemas";
-import type { LoginCredentials, Token } from "../schemas/authSchemas";
+import type { LoginCredentials, Token, Response } from "../schemas/authSchemas";
 
 class AuthServer {
   static instance: AuthServer;
@@ -53,13 +53,13 @@ class AuthServer {
 
   public async fetchUser(): Promise<User> {
     try {
-      const response = await apiClient.get<User>(`/me`, {
+      const response = await apiClient.get<Response>(`/me`, {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
       });
-      return response.data;
+      return response.data.data as User;
     } catch (error) {
       const apiError = error as ApiError;
       throw apiError;

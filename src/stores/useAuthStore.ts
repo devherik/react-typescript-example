@@ -231,14 +231,18 @@ export const useAuthStore = create<AuthState>()(
       },
 
       hydrate: async () => {
-        set({ isLoading: true, error: null });
-
+        // NOTE: We intentionally do NOT toggle `isLoading` here.
+        // `hydrate()` is a silent background check called once on App mount.
+        // Toggling `isLoading` would cause every subscribed component to
+        // re-render twice (loading → done), leading to the double-render bug.
+        // User-facing loading feedback is handled by ProtectedRoute and the
+        // login/logout actions instead.
         try {
           // Try to fetch user to check if cookie session is active
           const user = await AuthServer.fetchUser();
 
           if (!user) {
-            set({ isAuthenticated: false, isHydrated: true, isLoading: false });
+            set({ isAuthenticated: false, isHydrated: true });
             return;
           }
 
@@ -246,21 +250,12 @@ export const useAuthStore = create<AuthState>()(
             user: user,
             isAuthenticated: true,
             isHydrated: true,
-            isLoading: false,
           });
         } catch (_error) {
           // On validation error, assume session is invalid and clear
-          console.warn("🔐 Session is invalid or expired during hydration. Trying to refresh the token...");
-          try {
-            await get().refresh();
-          } catch (refreshError) {
-            console.warn("🔐 Token refresh failed during hydration: ", refreshError);
-            get().clearAuthState();
-            set({ isHydrated: true, isLoading: false });
-          }
           console.warn("🔐 Session check failed during hydration: ", _error);
           get().clearAuthState();
-          set({ isHydrated: true, isLoading: false });
+          set({ isHydrated: true });
         }
       },
 
