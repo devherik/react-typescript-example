@@ -37,22 +37,9 @@ class AuthServer {
     }
   }
 
-  public async refreshToken(refreshToken: string): Promise<Token> {
+  public async refreshToken(): Promise<Token> {
     try {
-      const formData = new URLSearchParams();
-      formData.append("refresh_token", refreshToken);
-      formData.append("grant_type", "refresh_token");
-
-      const response = await apiClient.post<Token>(
-        "/hydrate",
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            Accept: "application/json",
-          },
-        },
-      );
+      const response = await apiClient.post<Token>("/hydrate");
 
       if (response.status !== 200) {
         throw new Error("Failed to refresh token");

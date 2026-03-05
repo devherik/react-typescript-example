@@ -147,6 +147,12 @@ interface AuthState {
    */
   hydrate: () => Promise<void>;
 
+  /**
+   * Refreshes the authentication token.
+   * Typically called when the current session is expired or about to expire.
+   */
+  refresh: () => Promise<void>;
+
   /** Fetches the current authenticated user's data from the server. */
   getCurrentUser: () => Promise<User | null>;
 
@@ -244,9 +250,37 @@ export const useAuthStore = create<AuthState>()(
           });
         } catch (_error) {
           // On validation error, assume session is invalid and clear
+          console.warn("🔐 Session is invalid or expired during hydration. Trying to refresh the token...");
+          try {
+            await get().refresh();
+          } catch (refreshError) {
+            console.warn("🔐 Token refresh failed during hydration: ", refreshError);
+            get().clearAuthState();
+            set({ isHydrated: true, isLoading: false });
+          }
           console.warn("🔐 Session check failed during hydration: ", _error);
           get().clearAuthState();
           set({ isHydrated: true, isLoading: false });
+        }
+      },
+
+      refresh: async () => {
+        set({ isLoading: true, error: null });
+
+        try {
+          await AuthServer.refreshToken();
+          const user = await AuthServer.fetchUser();
+
+          set({
+            user: user,
+            isAuthenticated: true,
+            isLoading: false,
+          });
+        } catch (error) {
+          console.warn("🔐 Token refresh failed: ", error);
+          get().clearAuthState();
+          set({ isLoading: false });
+          throw error;
         }
       },
 

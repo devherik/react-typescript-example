@@ -1,6 +1,6 @@
 import "./App.css";
 
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { useAuthStore } from "./stores/useAuthStore";
@@ -13,7 +13,12 @@ import ProtectedRoute from "./components/protected-route/ProtectedRoute";
 import Toast from "./components/toast/Toast";
 
 function App() {
+  const hasHydrated = useRef(false);
+
   useEffect(() => {
+    if (hasHydrated.current) return;
+    hasHydrated.current = true;
+
     useAuthStore.getState().hydrate();
   }, []);
 

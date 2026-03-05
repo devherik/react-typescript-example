@@ -15,7 +15,7 @@ import { useAuthStore } from "../../stores/useAuthStore";
 import Loader from "../../components/loader/Loader";
 
 export default function LoginPage() {
-  const { login, isAuthenticated, showToast } = useAuthStore();
+  const { login, isAuthenticated, showToast, error } = useAuthStore();
   const isHydrated = useAuthStore((state) => state.isHydrated);
 
   const [validating, setValidating] = useState(false);
@@ -74,6 +74,7 @@ export default function LoginPage() {
     <SlideInEffect duration={0.5}>
       <>
         <div className={style.container}>
+          {error && <div className={style.error}>{error}</div>}
           <form
             className={style.main}
             onSubmit={(e) => {
