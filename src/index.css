@@ -78,3 +78,31 @@
     padding: 0 2rem;
   }
 }
+
+/* ================================================================
+   DARK MODE OVERRIDES
+   ================================================================ */
+
+.dark {
+  --primary-color: #0d2818;
+  --inverted-color: #fffcff;
+  --secondary-color: #3F3047;
+  --tertiary-color: #627264;
+  --surface-color: #3F3047;
+  --text-color: #fffcff;
+  --border-color: #98A886;
+  --accent-color: #F0B67F;
+  --glass-color: rgba(13, 40, 24, 0.7);
+
+  /* Semantic overrides for dark theme if needed */
+  --gray-color: #28282B;
+  --gray-light-color: #1e1e1e;
+  --white-color: #28282B;
+  --black-color: #fffcff;
+}
+
+html, body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  color: var(--text-color);
+}
