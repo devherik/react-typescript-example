@@ -33,7 +33,6 @@ class AuthServer {
       return response.data;
     } catch (error) {
       const apiError = error as ApiError;
-      console.error("Error logging in:", apiError);
       throw apiError;
     }
   }
@@ -61,7 +60,6 @@ class AuthServer {
       return response.data;
     } catch (error) {
       const apiError = error as ApiError;
-      console.error("Error refreshing token:", apiError);
       throw apiError;
     }
   }
@@ -77,7 +75,6 @@ class AuthServer {
       return response.data;
     } catch (error) {
       const apiError = error as ApiError;
-      console.error("Error fetching user:", apiError);
       throw apiError;
     }
   }
@@ -95,7 +92,7 @@ class AuthServer {
       console.log("Session successfully cleared on the server.");
     } catch (error) {
       const apiError = error as ApiError;
-      console.error("Error during server logout:", apiError);
+      throw apiError;
     }
   }
 }
