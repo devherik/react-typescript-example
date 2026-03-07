@@ -5,23 +5,26 @@ import { useAuthStore } from "../../stores/useAuthStore";
 
 import styles from "./style.module.css";
 
-import GhostButton from "../buttons/GhostButton";
-
 import userPic from "../../assets/mockup/user-pic.jpg";
 
-import { Setting2 } from "iconsax-react";
+import { Setting2, I24Support, LogoutCurve, UserEdit } from "iconsax-react";
 
-const TextInfo = ({ label }: { label: string }) => (
-  <span
-    style={{
-      color: "var(--primary-color)",
-      fontSize: "0.8rem",
-      fontFamily: "var(--secondary-font)",
-    }}
-  >
-    {label}
-  </span>
-);
+const IconButton = ({
+  icon,
+  label,
+  onClick,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  onClick: () => void;
+}) => {
+  return (
+    <button onClick={onClick} className={styles.iconButton}>
+      {icon}
+      <span>{label}</span>
+    </button>
+  );
+};
 
 export default function UserPanel() {
   const user = useAuthStore((state) => state.user);
@@ -41,7 +44,7 @@ export default function UserPanel() {
       setIsVisible(false);
       setIsClosing(false);
       setOpen(false);
-    }, 300); // Match animation duration
+    }, 100); // Match animation duration
 
     return () => clearTimeout(timer);
   }, []);
@@ -89,6 +92,10 @@ export default function UserPanel() {
         <button onClick={() => setOpen(true)} className={styles.btn}>
           <img src={userPic} alt="User" className={styles.userPic} />
         </button>
+        <div className={styles.userInfo}>
+          <span className={styles.userName}>{user?.name}</span>
+          <span className={styles.userEmail}>{user?.email}</span>
+        </div>
       </div>
       {isVisible && (
         <div
@@ -97,20 +104,28 @@ export default function UserPanel() {
           }`}
           ref={userPanelRef}
         >
-          <header className={styles.modalContainerHeader}>
-            <div className={styles.modalContainerHeaderTop}>
-              <span>{user?.name ? `Olá, ${user.name}` : "Olá, Usuário"}</span>
-              <GhostButton label="Sair" onClick={handlelogout} />
-              <Setting2 size={24} color="var(--accent-color)" />
-            </div>
-            <div className={styles.modalContainerHeaderBottom}>
-              <TextInfo label={user ? `Id: ${user.id}` : "Id: N/A"} />
-              <TextInfo
-                label={user ? `E-mail: ${user.email}` : "E-mail: N/A"}
-              />
-            </div>
-          </header>
-          <main className={styles.modalContainerContent}></main>
+          <main className={styles.modalContainerMain}>
+            <IconButton
+              icon={<UserEdit size={24} color="var(--accent-color)" />}
+              label="Editar Perfil"
+              onClick={() => {}}
+            />
+            <IconButton
+              icon={<Setting2 size={24} color="var(--accent-color)" />}
+              label="Configurações"
+              onClick={() => {}}
+            />
+            <IconButton
+              icon={<I24Support size={24} color="var(--accent-color)" />}
+              label="Suporte"
+              onClick={() => {}}
+            />
+            <IconButton
+              icon={<LogoutCurve size={24} color="var(--accent-color)" />}
+              label="Sair"
+              onClick={handlelogout}
+            />
+          </main>
         </div>
       )}
     </>
