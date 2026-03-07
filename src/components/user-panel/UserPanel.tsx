@@ -9,6 +9,8 @@ import GhostButton from "../buttons/GhostButton";
 
 import userPic from "../../assets/mockup/user-pic.jpg";
 
+import { Setting2 } from "iconsax-react";
+
 const TextInfo = ({ label }: { label: string }) => (
   <span
     style={{
@@ -19,15 +21,6 @@ const TextInfo = ({ label }: { label: string }) => (
   >
     {label}
   </span>
-);
-
-const UserButton = ({ onClick }: { onClick: () => void }) => (
-  <button
-    onClick={onClick}
-    className={styles.btn}
-  >
-    <img src={userPic} alt="User" className={styles.userPic} />
-  </button>
 );
 
 export default function UserPanel() {
@@ -92,34 +85,32 @@ export default function UserPanel() {
 
   return (
     <>
-      <UserButton onClick={() => setOpen(true)} />
+      <div className={styles.userPanelContainer}>
+        <button onClick={() => setOpen(true)} className={styles.btn}>
+          <img src={userPic} alt="User" className={styles.userPic} />
+        </button>
+      </div>
       {isVisible && (
-        <div className={`${styles.offCanvasOverlay} ${open ? styles.open : ""}`}>
-          <div
-            className={`${styles.offCanvasPainel} ${open && styles.open} ${isClosing ? styles.closed : ""
-              }`}
-            ref={userPanelRef}
-          >
-            <header className={styles.offCanvasHeader}>
-              <div className={styles.offCanvasHeaderTop}>
-                <span>
-                  {user?.name ? `Olá, ${user.name}` : "Olá, Usuário"}
-                </span>
-                <GhostButton label="Sair" onClick={handlelogout} />
-              </div>
-              <div className={styles.offCanvasHeaderBottom}>
-                <TextInfo
-                  label={user ? `Id: ${user.id}` : "Id: N/A"}
-                />
-                <TextInfo
-                  label={
-                    user ? `E-mail: ${user.email}` : "E-mail: N/A"
-                  }
-                />
-              </div>
-            </header>
-            <main className={styles.offCanvasContent}></main>
-          </div>
+        <div
+          className={`${styles.modalContainer} ${open && styles.open} ${
+            isClosing ? styles.closed : ""
+          }`}
+          ref={userPanelRef}
+        >
+          <header className={styles.modalContainerHeader}>
+            <div className={styles.modalContainerHeaderTop}>
+              <span>{user?.name ? `Olá, ${user.name}` : "Olá, Usuário"}</span>
+              <GhostButton label="Sair" onClick={handlelogout} />
+              <Setting2 size={24} color="var(--accent-color)" />
+            </div>
+            <div className={styles.modalContainerHeaderBottom}>
+              <TextInfo label={user ? `Id: ${user.id}` : "Id: N/A"} />
+              <TextInfo
+                label={user ? `E-mail: ${user.email}` : "E-mail: N/A"}
+              />
+            </div>
+          </header>
+          <main className={styles.modalContainerContent}></main>
         </div>
       )}
     </>

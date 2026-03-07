@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import UserPanel from "../user-panel/UserPanel";
 import styles from "./style.module.css";
 
-import { Home, Setting2 } from "iconsax-reactjs";
+import { Home } from "iconsax-reactjs";
 
 const IconButton = ({
 	icon,
@@ -36,7 +36,6 @@ export default function Navbar() {
 			</header>
 			<footer className={styles.footer}>
 				<UserPanel />
-				<IconButton icon={<Setting2 size={24} color="var(--accent-color)" />} path="/settings" isActive={location.pathname === "/settings"} />
 			</footer>
 		</nav>
 	);
