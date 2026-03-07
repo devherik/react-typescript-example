@@ -7,19 +7,24 @@ import styles from "./style.module.css";
 
 import userPic from "../../assets/mockup/user-pic.jpg";
 
-import { Setting2, I24Support, LogoutCurve, UserEdit } from "iconsax-react";
+import { Setting2, LogoutCurve, UserEdit } from "iconsax-react";
 
 const IconButton = ({
   icon,
   label,
   onClick,
+  logout,
 }: {
   icon: React.ReactNode;
   label: string;
   onClick: () => void;
+  logout?: boolean;
 }) => {
   return (
-    <button onClick={onClick} className={styles.iconButton}>
+    <button
+      onClick={onClick}
+      className={`${styles.iconButton} ${logout ? styles.logoutButton : ""}`}
+    >
       {icon}
       <span>{label}</span>
     </button>
@@ -58,7 +63,7 @@ export default function UserPanel() {
     }
   }, [open, closeUserPanel]);
 
-  const handlelogout = () => {
+  const handleLogout = () => {
     logout();
     closeUserPanel();
     navigate("/login", { replace: true });
@@ -106,24 +111,20 @@ export default function UserPanel() {
         >
           <main className={styles.modalContainerMain}>
             <IconButton
-              icon={<UserEdit size={24} color="var(--accent-color)" />}
-              label="Editar Perfil"
+              icon={<UserEdit size={24} color="var(--primary-color)" />}
+              label="Perfil"
               onClick={() => {}}
             />
             <IconButton
-              icon={<Setting2 size={24} color="var(--accent-color)" />}
-              label="Configurações"
+              icon={<Setting2 size={24} color="var(--primary-color)" />}
+              label="Settings"
               onClick={() => {}}
             />
             <IconButton
-              icon={<I24Support size={24} color="var(--accent-color)" />}
-              label="Suporte"
-              onClick={() => {}}
-            />
-            <IconButton
-              icon={<LogoutCurve size={24} color="var(--accent-color)" />}
-              label="Sair"
-              onClick={handlelogout}
+              icon={<LogoutCurve size={24} color="var(--red-color)" />}
+              label="Logout"
+              onClick={handleLogout}
+              logout
             />
           </main>
         </div>

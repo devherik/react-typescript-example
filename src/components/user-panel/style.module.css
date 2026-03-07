@@ -26,24 +26,24 @@
   object-fit: cover;
   border: 1px solid var(--primary-color);
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .modalContainer {
   position: relative;
   top: -4rem;
-  width: 350px;
+  width: fit-content;
+  max-width: 200px;
   height: auto;
   background: var(--text-color);
   border: 1px solid var(--text-color);
-  border-radius: 16px;
-  padding: 1rem;
+  border-radius: 14px;
   margin: 4px;
   transition: transform 0.1s ease-in-out;
   z-index: 1000;
 }
 
 .modalContainer.open {
-  transform: translateX(0);
   animation: fadeIn 0.1s ease-in-out;
 }
 
@@ -58,8 +58,10 @@
   gap: 1rem;
   justify-content: space-between;
   align-items: start;
-  padding: 1rem;
+  padding: 0.5rem;
   height: auto;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  opacity: 0.95;
 }
 
 .userInfo {
@@ -69,15 +71,17 @@
 }
 
 .userName {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: bold;
   color: var(--text-color);
+  opacity: 0.9;
   font-family: var(--primary-font);
 }
 
 .userEmail {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: var(--text-color);
+  opacity: 0.7;
   font-family: var(--secondary-font);
 }
 
@@ -87,17 +91,22 @@
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   color: var(--secondary-color);
   width: 100%;
-  font-size: 1rem;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: all 0.2s ease, color 0.2s ease;
   border-radius: 8px;
 }
 
+.logoutButton {
+  color: var(--red-color);
+}
+
 .iconButton:hover {
-  background-color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 }
 
 @keyframes fadeIn {
