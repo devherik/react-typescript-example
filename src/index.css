@@ -6,7 +6,7 @@
    ================================================================ */
 
 :root {
-  margin: 0 auto;
+  margin: 0 0;
   background-color: var(--primary-color);
 
   /* Fluid base font size — scales with viewport width.
@@ -104,5 +104,6 @@
 html, body {
   transition: background-color 0.3s ease, color 0.3s ease;
   min-height: 100vh;
+  min-width: 100vw;
   color: var(--text-color);
 }
