@@ -44,7 +44,7 @@ const apiClient = axios.create({
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
-    "Accept": "application/json",
+    Accept: "application/json",
   },
 });
 
@@ -54,7 +54,7 @@ apiClient.interceptors.request.use(
     // Add request logging in development
     if (import.meta.env.VITE_ENV_MODE === "development") {
       console.log(
-        `🔄 API Request: ${config.method?.toUpperCase()} ${config.url}`
+        `🔄 API Request: ${config.method?.toUpperCase()} ${config.url}`,
       );
     }
 
@@ -66,13 +66,13 @@ apiClient.interceptors.request.use(
   (error) => {
     console.error("❌ Request interceptor error:", error);
     return Promise.reject(error);
-  }
+  },
 );
 
 // Helper function to safely extract error message from response data
 const extractErrorMessage = (
   data: unknown,
-  fallbackMessage: string
+  fallbackMessage: string,
 ): string => {
   if (!isApiErrorResponse(data)) {
     return fallbackMessage;
@@ -104,7 +104,7 @@ apiClient.interceptors.response.use(
 
     return response;
   },
-  (error: AxiosError) => {
+  async (error: AxiosError) => {
     // Enhanced error handling following defensive programming principles
     const apiError: ApiError = {
       message: "Erro desconhecido",
@@ -124,14 +124,25 @@ apiClient.interceptors.response.use(
       // Handle specific status codes
       switch (status) {
         case 401:
-          // Unauthorized - The session is invalid or expired.
-          // ACTION: Immediately clear the global store. We use clearAuthState
-          // instead of logout to avoid a network loop if the logout request itself returns 401.
-          console.warn("🔐 Authentication expired - clearing local state");
+          if (error.config?.url?.includes("/hydrate")) {
+            console.warn("🔐 Authentication expired - clearing local state");
 
-          useAuthStore.getState().clearAuthState();
-          useAuthStore.getState().showToast("Sessão expirada.", "warning");
-          break;
+            useAuthStore.getState().clearAuthState();
+            useAuthStore.getState().showToast("Sessão expirada.", "warning");
+            break;
+          }
+          try {
+            await useAuthStore.getState().refresh();
+            // Retry the original request after refreshing token
+            return apiClient(error.config!);
+          } catch (error) {
+            console.error("🔄 Token refresh failed:", error);
+            console.warn("🔐 Authentication expired - clearing local state");
+
+            useAuthStore.getState().clearAuthState();
+            useAuthStore.getState().showToast("Sessão expirada.", "warning");
+            break;
+          }
 
         case 403:
           console.warn("🚫 Access forbidden - insufficient permissions");
@@ -145,7 +156,7 @@ apiClient.interceptors.response.use(
     }
     // ...existing code...
     return Promise.reject(apiError);
-  }
+  },
 );
 
 // Helper function for error messages
