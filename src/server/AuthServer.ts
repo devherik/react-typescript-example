@@ -6,7 +6,7 @@ import type { LoginCredentials, Token, Response } from "../schemas/authSchemas";
 class AuthServer {
   static instance: AuthServer;
 
-  private constructor() {}
+  private constructor() { }
 
   public static getInstance(): AuthServer {
     if (!AuthServer.instance) {
@@ -21,7 +21,11 @@ class AuthServer {
     credentials: LoginCredentials;
   }): Promise<Token> {
     try {
-      const response = await apiClient.post<Token>("/login", credentials);
+
+      const response = await apiClient.post<Token>(
+        "/login",
+        credentials,
+      );
 
       if (response.status !== 200) {
         throw new Error("Failed to authenticate");
@@ -46,8 +50,6 @@ class AuthServer {
       throw apiError;
     }
   }
-
-  // TODO: add here, or refact, the endpoint to refresh the access token using the refresh token, if your backend supports it. This is a common practice to enhance security and user experience.
 
   public async fetchUser(): Promise<User> {
     try {
