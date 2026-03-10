@@ -118,7 +118,7 @@ export default function UserPanel() {
             <IconButton
               icon={<Setting2 size={24} color="var(--primary-color)" />}
               label="Settings"
-              onClick={() => {}}
+              onClick={() => navigate("/settings")}
             />
             <IconButton
               icon={<LogoutCurve size={24} color="var(--red-color)" />}
