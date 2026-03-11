@@ -1,5 +1,6 @@
 import axios, { type AxiosResponse, AxiosError } from "axios";
 import { useAuthStore } from "../stores/useAuthStore";
+import { useToastStore } from "../stores/useToastStore";
 
 // Types for better type safety (following Interface Segregation Principle)
 export interface ApiError {
@@ -128,7 +129,7 @@ apiClient.interceptors.response.use(
             console.warn("🔐 Authentication expired - clearing local state");
 
             useAuthStore.getState().clearAuthState();
-            useAuthStore.getState().showToast("Sessão expirada.", "warning");
+            useToastStore.getState().showToast("Sessão expirada.", "warning");
             break;
           }
           try {
@@ -140,13 +141,13 @@ apiClient.interceptors.response.use(
             console.warn("🔐 Authentication expired - clearing local state");
 
             useAuthStore.getState().clearAuthState();
-            useAuthStore.getState().showToast("Sessão expirada.", "warning");
+            useToastStore.getState().showToast("Sessão expirada.", "warning");
             break;
           }
 
         case 403:
           console.warn("🚫 Access forbidden - insufficient permissions");
-          useAuthStore.getState().showToast("Acesso negado.", "warning");
+          useToastStore.getState().showToast("Acesso negado.", "warning");
           break;
 
         case 500:

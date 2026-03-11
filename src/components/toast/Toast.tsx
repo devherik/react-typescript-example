@@ -6,7 +6,7 @@ import imgSuccess from "../../assets/icons/success.svg";
 import imgError from "../../assets/icons/error.svg";
 import imgInfo from "../../assets/icons/info.svg";
 
-import { useAuthStore } from "../../stores/useAuthStore";
+import { useToastStore } from "../../stores/useToastStore";
 
 interface ToastIcon {
   type: "success" | "error" | "info" | "warning";
@@ -21,7 +21,7 @@ const icons: Record<ToastIcon["type"], ToastIcon["icon"]> = {
 };
 
 export default function Toast() {
-  const { toast } = useAuthStore();
+  const { toast } = useToastStore();
   const { message, type, visible } = toast;
 
   if (!visible) return null;

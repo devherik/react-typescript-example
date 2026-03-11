@@ -24,6 +24,7 @@ import type { LoginCredentials } from "../schemas/authSchemas";
  * - This store is a critical part of the APPLICATION LAYER
  * - It delegates all API calls to the AuthServer (infrastructure layer)
  * - It uses HTTP-only cookies for token management (handled by the browser).
+ * - Toast notifications are handled by useToastStore (UI concern, not auth).
  *
  * SECURITY CONSIDERATIONS:
  * - This implementation relies on httpOnly cookies to mitigate XSS risks.
@@ -33,25 +34,6 @@ import type { LoginCredentials } from "../schemas/authSchemas";
 // TYPES & INTERFACES
 // =============================================================================
 
-/**
- * Toast notification types
- * Following common UX patterns for user feedback
- */
-type ToastType = "success" | "error" | "info" | "warning";
-
-/**
- * Toast state structure
- * Represents a single toast notification
- */
-interface ToastState {
-  /** The message to display to the user */
-  message: string;
-  /** The type/severity of the notification */
-  type: ToastType;
-  /** Whether the toast is currently visible */
-  visible: boolean;
-}
-
 interface AuthState {
   // =============================================================================
   // STATE - Authentication Data
@@ -59,13 +41,6 @@ interface AuthState {
 
   /** The authenticated user's data. Null if not authenticated. */
   user: User | null;
-
-  /**
-   * Current toast notification state
-   * LIMITATION: Only supports one toast at a time
-   * For multiple toasts, consider implementing a queue system
-   */
-  toast: ToastState;
 
   /**
    * Single source of truth for authentication status.
@@ -106,7 +81,6 @@ interface AuthState {
    */
   login: (credentials: LoginCredentials) => Promise<void>;
 
-
   /**
    * Logs the user out and clears all authentication state.
    *
@@ -124,20 +98,6 @@ interface AuthState {
    * 1. Resets auth store to initial state.
    */
   clearAuthState: () => void;
-
-  /**
-   * Display a toast notification
-   *
-   * @param message - The message to display to the user
-   * @param type - The type of notification (default: "info")
-   * @param duration - How long to display the toast in ms (default: 3000)
-   */
-  showToast: (message: string, type?: ToastType, duration?: number) => void;
-
-  /**
-   * Hide the current toast immediately
-   */
-  hideToast: () => void;
 
   /**
    * Hydrates the store on app startup.
@@ -170,11 +130,6 @@ const initialState = {
   isHydrated: true, // Start as true to prevent redirects before hydration logic runs
   isLoading: false,
   error: null,
-  toast: {
-    message: "",
-    type: "info" as ToastType,
-    visible: false,
-  },
   isLoggingOut: false,
 };
 
@@ -277,43 +232,6 @@ export const useAuthStore = create<AuthState>()(
           set({ isLoading: false });
           throw error;
         }
-      },
-
-      showToast: (
-        message: string,
-        type: ToastType = "info",
-        duration: number = 3000,
-      ) => {
-        set({
-          toast: {
-            message,
-            type,
-            visible: true,
-          },
-        });
-
-        setTimeout(() => {
-          const currentToast = get().toast;
-          if (currentToast.message === message) {
-            set({
-              toast: {
-                message: "",
-                type: "info",
-                visible: false,
-              },
-            });
-          }
-        }, duration);
-      },
-
-      hideToast: () => {
-        set({
-          toast: {
-            message: "",
-            type: "info",
-            visible: false,
-          },
-        });
       },
 
       getCurrentUser: async () => {
