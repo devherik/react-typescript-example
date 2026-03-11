@@ -2,6 +2,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Loader from "../loader/Loader";
 import { useAuthStore } from "../../stores/useAuthStore";
+import { useToastStore } from "../../stores/useToastStore";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -13,8 +14,8 @@ export default function ProtectedRoute({
   allowedGroups,
 }: ProtectedRouteProps) {
   const isHydrated = useAuthStore((state) => state.isHydrated);
-  const showToast = useAuthStore((state) => state.showToast);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const showToast = useToastStore((state) => state.showToast);
   const location = useLocation();
 
   // Derive access before any early returns so hooks are always called in the

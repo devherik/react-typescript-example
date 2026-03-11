@@ -40,39 +40,31 @@ export default function UserPanel() {
   const userPanelRef = useRef<HTMLDivElement>(null);
 
   const [open, setOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
-  const closeUserPanel = useCallback(() => {
+  const handleClose = useCallback(() => {
     setIsClosing(true);
     const timer = setTimeout(() => {
-      setIsVisible(false);
-      setIsClosing(false);
       setOpen(false);
+      setIsClosing(false);
     }, 100); // Match animation duration
 
     return () => clearTimeout(timer);
   }, []);
 
-  const toggleUserPanel = useCallback(() => {
+  const handleToggle = useCallback(() => {
     if (open) {
-      setIsVisible(true);
-      setIsClosing(false);
+      handleClose();
     } else {
-      closeUserPanel();
+      setOpen(true);
     }
-  }, [open, closeUserPanel]);
+  }, [open, handleClose]);
 
   const handleLogout = () => {
     logout();
-    closeUserPanel();
+    handleClose();
     navigate("/login", { replace: true });
   };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    toggleUserPanel();
-  }, [open, toggleUserPanel]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -80,21 +72,21 @@ export default function UserPanel() {
         userPanelRef.current &&
         !userPanelRef.current.contains(event.target as Node)
       ) {
-        closeUserPanel();
+        handleClose();
       }
     };
-    if (isVisible) {
+    if (open) {
       document.addEventListener("mousedown", handleClickOutside);
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [isVisible, userPanelRef, closeUserPanel]);
+  }, [open, handleClose]);
 
   return (
     <>
       <div className={styles.userPanelContainer}>
-        <button onClick={() => setOpen(true)} className={styles.btn}>
+        <button onClick={handleToggle} className={styles.btn}>
           <img src={userPic} alt="User" className={styles.userPic} />
         </button>
         <div className={styles.userInfo}>
@@ -102,11 +94,9 @@ export default function UserPanel() {
           <span className={styles.userEmail}>{user?.email}</span>
         </div>
       </div>
-      {isVisible && (
+      {open && (
         <div
-          className={`${styles.modalContainer} ${open && styles.open} ${
-            isClosing ? styles.closed : ""
-          }`}
+          className={`${styles.modalContainer} ${isClosing ? styles.closed : styles.open}`}
           ref={userPanelRef}
         >
           <main className={styles.modalContainerMain}>

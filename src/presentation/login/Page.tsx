@@ -11,12 +11,14 @@ import type { LoginCredentials } from "../../schemas/authSchemas";
 import { LoginCredentialsSchema } from "../../schemas/authSchemas";
 
 import { useAuthStore } from "../../stores/useAuthStore";
+import { useToastStore } from "../../stores/useToastStore";
 
 import Loader from "../../components/loader/Loader";
 
 export default function LoginPage() {
-  const { login, isAuthenticated, showToast, error } = useAuthStore();
+  const { login, isAuthenticated, error } = useAuthStore();
   const isHydrated = useAuthStore((state) => state.isHydrated);
+  const showToast = useToastStore((state) => state.showToast);
 
   const [validating, setValidating] = useState(false);
   const [credentials, setCredentials] = useState<LoginCredentials>({
@@ -28,32 +30,21 @@ export default function LoginPage() {
     setValidating(true);
     try {
       LoginCredentialsSchema.parse(credentials);
-      await login({
-        email: credentials.email,
-        password: credentials.password,
-      })
-        .then(() => {
-          showToast(`Bem vindo de volta!`, "success");
-        })
-        .catch((error) => {
-          showToast(
-            error instanceof Error ? error.message : "Falha no login.",
-            "error",
-          );
-        })
-        .finally(() => {
-          setValidating(false);
-        });
+      await login({ email: credentials.email, password: credentials.password });
+      showToast("Bem vindo de volta!", "success");
     } catch (error) {
       if (error instanceof z.ZodError) {
         showToast(
           error.issues.map((issue) => issue.message).join(", "),
           "error",
         );
-        setValidating(false);
-        return;
+      } else {
+        showToast(
+          error instanceof Error ? error.message : "Falha no login.",
+          "error",
+        );
       }
-      showToast("Tivemos um problema inesperado.", "error");
+    } finally {
       setValidating(false);
     }
   };
