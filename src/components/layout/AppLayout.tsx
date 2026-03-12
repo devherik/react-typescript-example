@@ -5,16 +5,26 @@ import styles from "./style.module.css";
 
 import logoImg from "../../assets/logos/logo.png";
 
+const Header = () => {
+  return (
+    <header className={styles.header}>
+      <div className={styles.headerTop}>
+        <img src={logoImg} alt="Logo" className={styles.logo} />
+      </div>
+    </header>
+  );
+};
+
 export default function AppLayout() {
   return (
     <div className={styles.layout}>
-      <header className={styles.header}>
-        <img src={logoImg} alt="Logo" className={styles.logo} />
-      </header>
+      <nav className={styles.nav}>
+        <Header />
+      </nav>
       <main className={styles.main}>
         <Outlet />
       </main>
-      <footer className={styles.footer}>
+      <footer>
         <UserPanel />
       </footer>
     </div>
