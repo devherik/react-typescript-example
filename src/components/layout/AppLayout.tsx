@@ -20,6 +20,7 @@ export default function AppLayout() {
     <div className={styles.layout}>
       <nav className={styles.nav}>
         <Header />
+        <div className={styles.navActions}></div>
       </nav>
       <main className={styles.main}>
         <Outlet />

@@ -43,6 +43,12 @@
   z-index: 1000;
 }
 
+.navActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .main {
   flex: 1;
   width: 100%;
