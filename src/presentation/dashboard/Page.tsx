@@ -14,11 +14,8 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className={style.content}>
-      <SlideInEffect duration={0.5}>
-        <header className={style.header}></header>
-        <main className={style.main}></main>
-      </SlideInEffect>
-    </div>
+    <SlideInEffect duration={0.5}>
+      <main className={style.main}>Dashboard</main>
+    </SlideInEffect>
   );
 }
