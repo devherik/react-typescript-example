@@ -14,6 +14,7 @@ import Loader from "./components/loader/Loader";
 const SettingsPage = lazy(() => import("./presentation/settings/Page"));
 
 import ProtectedRoute from "./components/protected-route/ProtectedRoute";
+import AppLayout from "./components/layout/AppLayout";
 import Toast from "./components/toast/Toast";
 
 function App() {
@@ -37,22 +38,18 @@ function App() {
         >
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+
             <Route
-              path="/dashboard"
               element={
                 <ProtectedRoute>
-                  <DashboardPage />
+                  <AppLayout />
                 </ProtectedRoute>
               }
-            />
-            <Route
-              path="/settings"
-              element={
-                <ProtectedRoute>
-                  <SettingsPage />
-                </ProtectedRoute>
-              }
-            />
+            >
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+            </Route>
+
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
         </Suspense>
