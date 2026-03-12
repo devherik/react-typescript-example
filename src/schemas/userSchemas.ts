@@ -4,33 +4,33 @@ export const UserSchema = z.object({
   id: z.string(),
   username: z.string(),
   email: z.email(),
-  isEmailVerified: z.boolean(),
+  is_email_verified: z.boolean(),
   name: z.string(),
-  authProviderId: z.string(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
+  auth_provider_id: z.string(),
+  created_at: z.string(),
+  updated_at: z.string(),
 });
 
 export const CreateUserSchema = z.object({
   username: z.string().min(1, "Usuário obrigatório"),
   email: z.email("Email inválido"),
-  isEmailVerified: z.boolean().optional().default(false),
+  is_email_verified: z.boolean().optional().default(false),
   password: z.string().min(6, "A senha deve conter no mínimo 6 caracteres"),
   name: z.string().min(1, "Nome obrigatório"),
-  authProviderId: z.string().optional(),
+  auth_provider_id: z.string().optional(),
 });
 
 export const UpdateUserSchema = z.object({
   id: z.string(),
   username: z.string().min(1, "Usuário obrigatório").optional(),
   email: z.email("Email inválido").optional(),
-  isEmailVerified: z.boolean().optional().default(false),
+  is_email_verified: z.boolean().optional().default(false),
   password: z
     .string()
     .min(6, "A senha deve conter no mínimo 6 caracteres")
     .optional(),
   name: z.string().min(1, "Nome obrigatório").optional(),
-  authProviderId: z.string().optional(),
+  auth_provider_id: z.string().optional(),
 });
 
 export const UpdateUserPasswordSchema = z.object({

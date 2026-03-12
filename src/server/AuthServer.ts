@@ -5,7 +5,9 @@ import type {
   UpdateUser,
   UpdateUserPassword,
 } from "../schemas/userSchemas";
+import { UserSchema } from "../schemas/userSchemas";
 import type { LoginCredentials, Token, Response } from "../schemas/authSchemas";
+import { TokenSchema } from "../schemas/authSchemas";
 
 class AuthServer {
   static instance: AuthServer;
@@ -30,7 +32,8 @@ class AuthServer {
       if (response.status !== 200) {
         throw new Error("Failed to authenticate");
       }
-      return response.data;
+      const result = TokenSchema.parse(response.data);
+      return result;
     } catch (error) {
       const apiError = error as ApiError;
       throw apiError;
@@ -44,7 +47,8 @@ class AuthServer {
       if (response.status !== 200) {
         throw new Error("Failed to refresh token");
       }
-      return response.data;
+      const result = TokenSchema.parse(response.data);
+      return result;
     } catch (error) {
       const apiError = error as ApiError;
       throw apiError;
@@ -59,7 +63,8 @@ class AuthServer {
           Accept: "application/json",
         },
       });
-      return response.data.data as User;
+      const result = UserSchema.parse(response.data.data);
+      return result;
     } catch (error) {
       const apiError = error as ApiError;
       throw apiError;
@@ -97,7 +102,8 @@ class AuthServer {
       if (response.status !== 200) {
         throw new Error("Failed to update user");
       }
-      return response.data.data as User;
+      const result = UserSchema.parse(response.data.data);
+      return result;
     } catch (error) {
       const apiError = error as ApiError;
       throw apiError;
