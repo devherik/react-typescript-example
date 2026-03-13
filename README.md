@@ -1,4 +1,4 @@
-# AI Writer SaaS - Frontend Client
+# Frontend Client
 
 A high-performance, modern React-based single-page application (SPA) that provides a secure and intuitive user experience for an AI-driven SaaS platform. This project demonstrates professional software engineering practices, clean architecture, and advanced state management.
 
