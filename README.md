@@ -1,4 +1,4 @@
-# AI Writer — SaaS Frontend Client
+# SaaS Frontend Client
 
 A production-grade React SPA for an AI-driven writing platform. Built to showcase enterprise frontend engineering: secure token-based auth, layered architecture, runtime type safety, and a modular state management system.
 
